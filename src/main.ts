@@ -14,7 +14,7 @@ const vulnCheckbox = document.getElementById(
   "is-vulnerable",
 ) as HTMLInputElement | null;
 const weakCheckbox = document.getElementById(
-  "is-weaken",
+  "is-weak",
 ) as HTMLInputElement | null;
 const totalDmgResult = document.getElementById("total-dmg");
 const attacksNodeList =

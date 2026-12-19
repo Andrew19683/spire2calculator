@@ -14,8 +14,11 @@ export function calculateAttackDmg(
   /* Уязвимость может зависеть от реликвий, талантов, ослаблений, возможно от чего-то ещё.
   На текущий момент просто считаю, что если есть - умножай на 1.5
   В дальнейшем добавить логику */
-  const vuln: number = isEnemyVuln ? BASE_VULN_MULTIPLIER : 1;
-  const weak: number = isPlayerWeak ? BASE_WEAK_MULTIPLIER : 1;
+  const vulnMultiplier: number = isEnemyVuln ? BASE_VULN_MULTIPLIER : 1;
+  const weakMultiplier: number = isPlayerWeak ? BASE_WEAK_MULTIPLIER : 1;
 
-  return Math.floor((attackDmg + strength) * vuln * weak) * attackTimes;
+  return (
+    Math.floor((attackDmg + strength) * vulnMultiplier * weakMultiplier) *
+    attackTimes
+  );
 }
