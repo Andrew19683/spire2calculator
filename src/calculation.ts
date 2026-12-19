@@ -6,7 +6,7 @@ export function calculateAttackDmg(
   strength: number = 0,
   isEnemyVuln: boolean = false,
 ): number {
-  if (attackDmg + strength <= 0 || attackTimes <= 0) {
+  if (attackDmg + strength <= 0 || attackTimes <= 0 || attackDmg < 0) {
     return 0; // не может быть отрицательного урона
   }
   /* Уязвимость может зависеть от реликвий, талантов, ослаблений, возможно от чего-то ещё.
