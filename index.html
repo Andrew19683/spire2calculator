@@ -11,21 +11,35 @@
       <h1>StS2 Damage Calculator</h1>
       <div id="player">
         <h2>Player</h2>
-        <label>Strength<input type="number" value="0" step="1" /></label>
+        <label
+          >Strength<input type="number" value="0" step="1" id="strength"
+        /></label>
         <label>
-          Attack damage<input type="number" value="6" min="0" step="1" />
+          Attack damage<input
+            type="number"
+            value="6"
+            min="0"
+            step="1"
+            id="attack-dmg"
+          />
         </label>
         <label>
-          Attack times<input type="number" value="1" min="0" step="1" />
+          Attack times<input
+            type="number"
+            value="1"
+            min="0"
+            step="1"
+            id="attack-times"
+          />
         </label>
       </div>
       <div>
         <h2>Enemy</h2>
-        <label>is vulnerable<input type="checkbox" /></label>
+        <label>is vulnerable<input type="checkbox" id="is-vulnerable" /></label>
       </div>
       <div>
         <h2>Result</h2>
-        <div>Total dmg: <span>WIP</span></div>
+        <div>Total dmg: <strong id="total-dmg">6</strong></div>
         <div>
           Attacks (WIP):
           <ol>
