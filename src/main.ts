@@ -13,17 +13,27 @@ const attackTimesInput = document.getElementById(
 const vulnCheckbox = document.getElementById(
   "is-vulnerable",
 ) as HTMLInputElement | null;
+const weakCheckbox = document.getElementById(
+  "is-weaken",
+) as HTMLInputElement | null;
 const totalDmgResult = document.getElementById("total-dmg");
 const attacksNodeList =
   (document.querySelector("#attacks-container ol") as HTMLOListElement) || null;
 
 function updateResult(): void {
-  if (!strengthInput || !attackDmgInput || !vulnCheckbox || !totalDmgResult) {
+  if (
+    !strengthInput ||
+    !attackDmgInput ||
+    !vulnCheckbox ||
+    !weakCheckbox ||
+    !totalDmgResult
+  ) {
     return;
   }
 
   const strength = Number(strengthInput.value) || 0;
   const isEnemyVuln = vulnCheckbox?.checked ?? false;
+  const isPlayerWeak = weakCheckbox?.checked ?? false;
   const attackRows = attacksNodeList.querySelectorAll("li");
   let totalDmg = 0;
   attackRows.forEach((li) => {
@@ -45,6 +55,7 @@ function updateResult(): void {
       Math.floor(attackTimes),
       Math.floor(strength),
       isEnemyVuln,
+      isPlayerWeak,
     );
     attackDmgResult.textContent = calculatedDmg.toString();
     totalDmg += calculatedDmg;
@@ -57,6 +68,7 @@ strengthInput?.addEventListener("input", updateResult);
 attackDmgInput?.addEventListener("input", updateResult);
 attackTimesInput?.addEventListener("input", updateResult);
 vulnCheckbox?.addEventListener("input", updateResult);
+weakCheckbox?.addEventListener("input", updateResult);
 
 updateResult();
 
