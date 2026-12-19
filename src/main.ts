@@ -1,23 +1,5 @@
 import "./style.css";
-
-const BASE_VULN_MULTIPLIER = 1.5;
-
-function calculateAttackDmg(
-  attackDmg: number,
-  attackTimes: number,
-  strength: number = 0,
-  isEnemyVuln: boolean = false,
-): number {
-  if (attackDmg + strength <= 0 || attackTimes <= 0) {
-    return 0; // не может быть отрицательного урона
-  }
-  /* Уязвимость может зависеть от реликвий, талантов, ослаблений, возможно от чего-то ещё.
-  На текущий момент просто считаю, что если есть - умножай на 1.5
-  В дальнейшем добавить логику */
-  const vuln: number = isEnemyVuln ? BASE_VULN_MULTIPLIER : 1;
-
-  return Math.floor((attackDmg + strength) * attackTimes * vuln);
-}
+import { calculateAttackDmg } from "./calculation";
 
 const strengthInput = document.getElementById(
   "strength",
@@ -50,9 +32,9 @@ function updateResult(): void {
   const isEnemyVuln = vulnCheckbox?.checked ?? false;
 
   const totalDmg = calculateAttackDmg(
-    attackDmg,
-    attackTimes,
-    strength,
+    Math.floor(attackDmg),
+    Math.floor(attackTimes),
+    Math.floor(strength),
     isEnemyVuln,
   );
   totalDmgResult.textContent = totalDmg.toString();
