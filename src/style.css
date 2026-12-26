@@ -1,6 +1,7 @@
 :root {
   background: #16171d;
-  color: #9ca3af
+  color: #9ca3af;
+  color-scheme: dark;
 }
 
 .app {
@@ -17,9 +18,5 @@
 @media (max-width: 768px) {
   .characters {
     grid-template-columns: 1fr;
-  }
-
-  .characters > * {
-    grid-template-columns: 1fr 1fr;
   }
 }
