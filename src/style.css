@@ -1,3 +1,8 @@
+:root {
+  background: #16171d;
+  color: #9ca3af
+}
+
 .app {
   max-width: 1120px;
   margin: 0 auto;
@@ -7,4 +12,14 @@
 .characters {
   display: grid;
   grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 768px) {
+  .characters {
+    grid-template-columns: 1fr;
+  }
+
+  .characters > * {
+    grid-template-columns: 1fr 1fr;
+  }
 }
