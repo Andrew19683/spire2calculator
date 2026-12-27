@@ -29,9 +29,15 @@
 }
 
 .relic-toggle__input {
-  display: none;
+  position: absolute;
+  clip-path: inset(50%);
 }
 
-.relic-toggle__input:checked + .relic-toggle__label .relic-toggle__img  { /* что означает "+" в этой строчке - не знаю */ 
+.relic-toggle__input:checked + .relic-toggle__label .relic-toggle__img  {
   opacity: 1;
+}
+
+.relic-toggle__input:focus-visible + .relic-toggle__label .relic-toggle__img {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
