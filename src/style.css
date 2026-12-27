@@ -20,3 +20,24 @@
     grid-template-columns: 1fr;
   }
 }
+
+.relic-toggle__img {
+  height: 48px;
+  height: 48px;
+  cursor: pointer;
+  opacity: 0.4;
+}
+
+.relic-toggle__input {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.relic-toggle__input:checked + .relic-toggle__label .relic-toggle__img  {
+  opacity: 1;
+}
+
+.relic-toggle__input:focus-visible + .relic-toggle__label .relic-toggle__img {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
