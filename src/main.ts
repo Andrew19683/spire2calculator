@@ -19,6 +19,8 @@ const weakCheckbox = document.getElementById(
 const totalDmgResult = document.getElementById("total-dmg");
 const attacksNodeList =
   (document.querySelector("#attacks-container ol") as HTMLOListElement) || null;
+const paperPhrogCheckbox =
+  (document.getElementById("paper-phrog") as HTMLInputElement) || null;
 
 function updateResult(): void {
   if (
@@ -26,7 +28,8 @@ function updateResult(): void {
     !attackDmgInput ||
     !vulnCheckbox ||
     !weakCheckbox ||
-    !totalDmgResult
+    !totalDmgResult ||
+    !paperPhrogCheckbox
   ) {
     return;
   }
@@ -34,6 +37,7 @@ function updateResult(): void {
   const strength = Number(strengthInput.value) || 0;
   const isEnemyVuln = vulnCheckbox?.checked ?? false;
   const isPlayerWeak = weakCheckbox?.checked ?? false;
+  const isPaperPhrog = paperPhrogCheckbox?.checked ?? false;
   const attackRows = attacksNodeList.querySelectorAll("li");
   let totalDmg = 0;
   attackRows.forEach((li) => {
@@ -56,6 +60,7 @@ function updateResult(): void {
       Math.floor(strength),
       isEnemyVuln,
       isPlayerWeak,
+      isPaperPhrog,
     );
     attackDmgResult.textContent = calculatedDmg.toString();
     totalDmg += calculatedDmg;
@@ -69,6 +74,7 @@ attackDmgInput?.addEventListener("input", updateResult);
 attackTimesInput?.addEventListener("input", updateResult);
 vulnCheckbox?.addEventListener("input", updateResult);
 weakCheckbox?.addEventListener("input", updateResult);
+paperPhrogCheckbox?.addEventListener("input", updateResult);
 
 updateResult();
 

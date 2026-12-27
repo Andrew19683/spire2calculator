@@ -20,3 +20,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+.relic-toggle__img {
+  height: 48px;
+  height: 48px;
+  cursor: pointer;
+  opacity: 0.4;
+}
+
+.relic-toggle__input {
+  display: none;
+}
+
+.relic-toggle__input:checked + .relic-toggle__label .relic-toggle__img  { /* что означает "+" в этой строчке - не знаю */ 
+  opacity: 1;
+}
