@@ -12,28 +12,56 @@
       <div id="relics">
         <h2>Relics</h2>
         <section class="relics">
-          <input type="checkbox" id="paper-phrog" class="relic-toggle__input" />
-          <label for="paper-phrog" class="relic-toggle__label">
+          <input type="checkbox" id="paper-phrog" class="icon-toggle__input" />
+          <label for="paper-phrog" class="icon-toggle__label">
             <img
               src="./src/assets/paper-phrog.png"
               alt="Paper Phrog"
-              class="relic-toggle__img"
+              class="icon-toggle__img"
             />
           </label>
         </section>
       </div>
       <section class="characters">
-        <div id="player">
+        <section id="player">
           <h2>Player</h2>
-          <label
-            >Strength<input type="number" value="0" step="1" id="strength"
-          /></label>
-          <label>Weak<input type="checkbox" id="is-weak" /></label>
-        </div>
+          <div>
+            <input
+              type="checkbox"
+              id="strength-checkbox"
+              class="icon-toggle__input"
+            />
+            <label for="strength-checkbox" class="icon-toggle__label">
+              <img
+                src="./src/assets/strength.png"
+                alt="strength"
+                class="icon-toggle__img" />
+              <input type="number" value="1" step="1" id="strength-value"
+            /></label>
+          </div>
+          <div>
+            <input type="checkbox" id="is-weak" class="icon-toggle__input" />
+            <label for="is-weak" class="icon-toggle__label">
+              <img
+                src="./src/assets/weak.png"
+                alt="Weak"
+                class="icon-toggle__img"
+              />
+            </label>
+          </div>
+        </section>
         <div>
           <h2>Enemy</h2>
-          <label
-            >is vulnerable<input type="checkbox" id="is-vulnerable"
+          <input
+            type="checkbox"
+            id="is-vulnerable"
+            class="icon-toggle__input"
+          />
+          <label for="is-vulnerable" class="icon-toggle__label"
+            ><img
+              src="./src/assets/vulnerable.png"
+              alt="Vulnerable"
+              class="icon-toggle__img"
           /></label>
         </div>
       </section>
