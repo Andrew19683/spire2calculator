@@ -21,23 +21,23 @@
   }
 }
 
-.relic-toggle__img {
+.icon-toggle__img {
   height: 48px;
   height: 48px;
   cursor: pointer;
   opacity: 0.4;
 }
 
-.relic-toggle__input {
+.icon-toggle__input {
   position: absolute;
   clip-path: inset(50%);
 }
 
-.relic-toggle__input:checked + .relic-toggle__label .relic-toggle__img  {
+.icon-toggle__input:checked + .icon-toggle__label .icon-toggle__img  {
   opacity: 1;
 }
 
-.relic-toggle__input:focus-visible + .relic-toggle__label .relic-toggle__img {
+.icon-toggle__input:focus-visible + .icon-toggle__label .icon-toggle__img {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }

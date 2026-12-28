@@ -1,8 +1,11 @@
 import "./style.css";
 import { calculateAttackDmg } from "./calculation";
 
-const strengthInput = document.getElementById(
-  "strength",
+const strengthCheckbox = document.getElementById(
+  "strength-checkbox",
+) as HTMLInputElement | null;
+const strengthValue = document.getElementById(
+  "strength-value",
 ) as HTMLInputElement | null;
 const attackDmgInput = document.getElementById(
   "attack-dmg-1",
@@ -24,7 +27,8 @@ const paperPhrogCheckbox =
 
 function updateResult(): void {
   if (
-    !strengthInput ||
+    !strengthCheckbox ||
+    !strengthValue ||
     !attackDmgInput ||
     !vulnCheckbox ||
     !weakCheckbox ||
@@ -34,7 +38,9 @@ function updateResult(): void {
     return;
   }
 
-  const strength = Number(strengthInput.value) || 0;
+  const strength = strengthCheckbox.checked
+    ? Number(strengthValue.value) || 0
+    : 0;
   const isEnemyVuln = vulnCheckbox?.checked ?? false;
   const isPlayerWeak = weakCheckbox?.checked ?? false;
   const isPaperPhrog = paperPhrogCheckbox?.checked ?? false;
@@ -69,7 +75,13 @@ function updateResult(): void {
   totalDmgResult.textContent = totalDmg.toString();
 }
 
-strengthInput?.addEventListener("input", updateResult);
+strengthCheckbox?.addEventListener("input", updateResult);
+strengthValue?.addEventListener("input", () => {
+  if (strengthCheckbox) {
+    strengthCheckbox.checked = true;
+  }
+  updateResult();
+});
 attackDmgInput?.addEventListener("input", updateResult);
 attackTimesInput?.addEventListener("input", updateResult);
 vulnCheckbox?.addEventListener("input", updateResult);
